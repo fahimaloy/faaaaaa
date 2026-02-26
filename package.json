@@ -3,7 +3,7 @@
   "displayName": "Faaaaaa Error Sound",
   "publisher": "fahimaloy",
   "description": "Play a faaaaaaa sound when errors occur (on save, debug, or manual).",
-  "version": "0.0.1",
+  "version": "0.2.0",
   "engines": {
     "vscode": "^1.76.0"
   },
@@ -23,8 +23,13 @@
     "url": "https://github.com/fahimaloy/faaaaaa-sound/issues"
   },
   "license": "MIT",
-  "keywords": ["vscode", "sound", "diagnostics", "audio", "error"],
-  
+  "keywords": [
+    "vscode",
+    "sound",
+    "diagnostics",
+    "audio",
+    "error"
+  ],
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
@@ -111,5 +116,7 @@
     }
   },
   "icon": "media/faaaaaa.png",
-  "categories": ["Other"]
+  "categories": [
+    "Other"
+  ]
 }
