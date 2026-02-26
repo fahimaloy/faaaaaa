@@ -1,0 +1,116 @@
+{
+  "name": "faaaaaa-sound",
+  "displayName": "Faaaaaa Error Sound",
+  "publisher": "fahimaloy",
+  "description": "Play a faaaaaaa sound when errors occur (on save, debug, or manual).",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.50.0"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:faaaaaa.playSound",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onDebug"
+  ],
+  "main": "out/extension.js",
+  "homepage": "https://github.com/fahimaloy/faaaaaa-sound",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fahimaloy/faaaaaa-sound"
+  },
+  "bugs": {
+    "url": "https://github.com/fahimaloy/faaaaaa-sound/issues"
+  },
+  "license": "MIT",
+  "keywords": ["vscode", "sound", "diagnostics", "audio", "error"],
+  "files": ["out", "media", "README.md", "LICENSE", "CHANGELOG.md"],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.76.0"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "faaaaaa.playSound",
+        "title": "Faaaaaa: Play Sound"
+      },
+      {
+        "command": "faaaaaa.configure",
+        "title": "Faaaaaa: Configure Settings"
+      }
+    ],
+    "configuration": {
+      "title": "Faaaaaa Sound",
+      "properties": {
+        "faaaaaa.enabledOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when saving a file that has errors."
+        },
+        "faaaaaa.enabledOnDebug": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when a debug session ends and errors are present."
+        },
+        "faaaaaa.volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 90,
+          "description": "Default volume (0-100)."
+        },
+        "faaaaaa.soundFile": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the mp3 file to play. Leave empty to use bundled or workspace faaaaaaa.mp3."
+        },
+        "faaaaaa.debounceMs": {
+          "type": "number",
+          "default": 500,
+          "description": "Debounce window in milliseconds to coalesce multiple error events into one play."
+        },
+        "faaaaaa.includeGlobs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/*"
+          ],
+          "description": "Glob patterns to include for file-save checks."
+        },
+        "faaaaaa.excludeGlobs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Glob patterns to exclude from file-save checks."
+        },
+        "faaaaaa.languagesExcluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Language ids to exclude from triggering the sound."
+        },
+        "faaaaaa.playWhenWindowVisible": {
+          "type": "boolean",
+          "default": true,
+          "description": "Only play sound when the editor window is visible (prevents background annoyances)."
+        }
+      }
+    }
+  },
+  "icon": "media/faaaaa.png",
+  "categories": ["Other"]
+}
